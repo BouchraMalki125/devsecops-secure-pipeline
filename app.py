@@ -4,8 +4,8 @@ from flask import Flask, jsonify, request
 app = Flask(__name__)
 
 # SIMULATED ATTACK #1: Leaked AWS Credentials
-AWS_ACCESS_KEY_ID = "AKIAIOSFODNN7EXAMPLE"
-AWS_SECRET_ACCESS_KEY = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+# SIMULATED ATTACK #1: Leaked API Secret Token
+API_SECRET_TOKEN = "9xK2mP7qR4vW8zB3nL5tY6cF1hJ0pD4sA"
 
 @app.route("/")
 def home():
