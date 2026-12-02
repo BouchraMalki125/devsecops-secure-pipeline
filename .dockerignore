@@ -1,0 +1,8 @@
+.git
+.github
+*.png
+*.jpg
+*.html
+*.excalidraw
+README.md
+__pycache__/
