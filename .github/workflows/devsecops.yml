@@ -40,7 +40,7 @@ jobs:
           python-version: '3.12'
 
       - name: Run Semgrep Security Audit
-        run: |
+        run: 
           pip install --quiet semgrep
           semgrep scan --config p/security-audit --config p/owasp-top-ten --error
 
