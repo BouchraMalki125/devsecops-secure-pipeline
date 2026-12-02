@@ -30,7 +30,7 @@ jobs:
   sast-scan:
     name: 2. SAST Analysis (Semgrep)
     runs-on: ubuntu-latest
-    needs: secret-scan
+    
     steps:
       - name: Checkout Source Code
         uses: actions/checkout@v4
@@ -48,7 +48,7 @@ jobs:
   container-scan:
     name: 3. Container & CVE Scan (Trivy)
     runs-on: ubuntu-latest
-    needs: sast-scan
+    needs: [secret-scan, sast-scan]
     steps:
       - name: Checkout Source Code
         uses: actions/checkout@v4
