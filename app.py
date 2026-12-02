@@ -1,6 +1,11 @@
-from flask import Flask, jsonify
+import subprocess
+from flask import Flask, jsonify, request
 
 app = Flask(__name__)
+
+# SIMULATED ATTACK #1: Leaked AWS Credentials
+# SIMULATED ATTACK #1: Leaked API Secret Token
+API_SECRET_TOKEN = "9xK2mP7qR4vW8zB3nL5tY6cF1hJ0pD4sA"
 
 @app.route("/")
 def home():
@@ -13,6 +18,13 @@ def home():
 @app.route("/health")
 def health():
     return jsonify({"health": "healthy"}), 200
+
+# SIMULATED ATTACK #2: Command Injection (SAST Target)
+@app.route("/ping")
+def ping():
+    host = request.args.get("host", "127.0.0.1")
+    output = subprocess.check_output(f"ping -c 1 {host}", shell=True)
+    return jsonify({"output": output.decode()})
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
