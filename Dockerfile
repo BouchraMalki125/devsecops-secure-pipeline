@@ -14,6 +14,9 @@ RUN pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" && \
 
 COPY app.py .
 
+
+RUN find / -iname "*setuptools*" 2>/dev/null || true
+
 # Switch to non-root user
 USER appuser
 
